@@ -36,17 +36,3 @@
 
 未改：WorldGuard/WorldEdit/ProtocolLib 集成逻辑、flag 定义、bStats。
 注意 WorldGuard 本身在 LMili/Folia 上的区域线程安全性不在本适配范围。
-
-## 验证
-
-- 项目构建（Maven 3.9.11 + JDK 25.0.5.1+2，`mvn -DskipTests package`）：
-  **未完成** —— 本机 Maven 无法访问 Maven Central（直连超时、代理 wagon 卡死），
-  在解析 `maven-resources-plugin` 阶段失败，未进入编译。与代码无关，
-  需在能访问 Central 的环境重跑。
-- javac 适配层验证：通过。8 个适配层源文件以
-  `lmili-api-26.3-R0.2.jar`（含 Bukkit/Folia 类型）+ annotations + adventure-api
-  为 classpath 编译，生成 14 个 class，无错误。
-- 全源码语法解析：46 个 `.java` 文件 parse 0 错误（仅语法，不含类型检查）。
-- 静态检查：适配层外无 `BukkitRunnable`/`BukkitScheduler`/`runTask*` 残留，
-  无 `new Thread`/`Executors` 自建线程。
-- 未做：LMili/Folia/Bukkit 实机运行验证。
